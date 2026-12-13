@@ -1,0 +1,65 @@
+# One-tap A/C on/off buttons for the Main dashboard (dashboard-solar → Climate Control).
+# Deployed on the Pi as /opt/stack/ha/config/packages/ac_buttons.yaml — the package
+# filename must be a slug (underscores, no hyphens) or HA silently skips it.
+#
+# Mirrors the wall panel's room tiles (living-room-climate, spec 2026-10-25 addendum v2):
+#   unit on  → off
+#   unit off → Cool at the cool-house setpoint and fan (input_number.cool_house_setpoint,
+#              input_select.cool_house_fan — the panel's Settings page sets them)
+# The setpoint is rounded to each unit's own step (Faikins 0.5°, the shed 1°), and the
+# fan is only set where the unit offers that mode (the shed has no "night").
+#
+# Five units: Living, Main Bed, Isobel, Mathilda (Faikin) and the shed (climate.shed_ac).
+# Never switch the shed with switch.den_shed_ac — that cuts the unit's power.
+script:
+  ac_toggle:
+    alias: A/C on/off (one unit)
+    description: >-
+      On → off; off → Cool at the cool-house setpoint and fan. Used by the Main
+      dashboard's A/C buttons. Source: ha-energy-tools ha/ha-package-ac-buttons.yaml.
+    icon: mdi:air-conditioner
+    mode: parallel
+    max: 10
+    fields:
+      unit:
+        name: A/C unit
+        required: true
+        selector:
+          entity:
+            domain: climate
+    sequence:
+      - condition: template
+        value_template: "{{ states(unit) not in ['unavailable', 'unknown', 'none'] }}"
+      - if:
+          - condition: template
+            value_template: "{{ not is_state(unit, 'off') }}"
+        then:
+          - action: climate.turn_off
+            target:
+              entity_id: "{{ unit }}"
+        else:
+          - variables:
+              step: "{{ state_attr(unit, 'target_temp_step') | float(0.5) }}"
+              sp: >-
+                {% set raw = states('input_number.cool_house_setpoint') | float(23) %}
+                {{ ((raw / step) | round(0) * step) | round(1) }}
+              fan: "{{ states('input_select.cool_house_fan') | lower }}"
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: "{{ unit }}"
+            data:
+              hvac_mode: cool
+          - action: climate.set_temperature
+            target:
+              entity_id: "{{ unit }}"
+            data:
+              temperature: "{{ sp }}"
+          - if:
+              - condition: template
+                value_template: "{{ fan in (state_attr(unit, 'fan_modes') or []) }}"
+            then:
+              - action: climate.set_fan_mode
+                target:
+                  entity_id: "{{ unit }}"
+                data:
+                  fan_mode: "{{ fan }}"
