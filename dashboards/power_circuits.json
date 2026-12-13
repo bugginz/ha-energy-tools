@@ -73,8 +73,20 @@
          "name": "A/C"
         },
         {
-         "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
-         "name": "Hot water"
+         "entity": "sensor.hot_water_system_power",
+         "name": "Hot water system"
+        },
+        {
+         "entity": "sensor.den_shed_ac_power",
+         "name": "Shed AC"
+        },
+        {
+         "entity": "sensor.den_shed_lights_power",
+         "name": "Shed lights"
+        },
+        {
+         "entity": "sensor.den_shed_power_power",
+         "name": "Shed power"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_10",
@@ -101,6 +113,16 @@
          "name": "Car charger"
         }
        ]
+      },
+      {
+       "type": "heading",
+       "heading": "More detail \u2014 all circuits in History",
+       "heading_style": "subtitle",
+       "icon": "mdi:chart-areaspline",
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/history?entity_id=sensor.em16p_26041762237810740701c4e7ae2e4c89_power_1,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_7,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_8,sensor.hot_water_system_power,sensor.den_shed_ac_power,sensor.den_shed_lights_power,sensor.den_shed_power_power,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_10,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_11,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_12,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_14,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_16,sensor.em16p_26041762237810740701c4e7ae2e4c89_power_18"
+       }
       }
      ]
     },
@@ -203,7 +225,12 @@
         },
         "dataLabels": {
          "enabled": false
-        }
+        },
+        "yaxis": [
+         {
+          "decimalsInFloat": 1
+         }
+        ]
        },
        "all_series_config": {
         "type": "column",
@@ -215,45 +242,85 @@
        "series": [
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_1",
-         "name": "Grid main"
+         "name": "Grid main",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_7",
-         "name": "Inverter"
+         "name": "Inverter",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_8",
-         "name": "A/C"
+         "name": "A/C",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
-         "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_9",
-         "name": "Hot water"
+         "entity": "sensor.hot_water_system_energy",
+         "name": "Hot water system"
+        },
+        {
+         "entity": "sensor.den_shed_ac_energy",
+         "name": "Shed AC"
+        },
+        {
+         "entity": "sensor.den_shed_lights_energy",
+         "name": "Shed lights"
+        },
+        {
+         "entity": "sensor.den_shed_power_energy",
+         "name": "Shed power"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_10",
-         "name": "Oven"
+         "name": "Oven",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_11",
-         "name": "Upstairs"
+         "name": "Upstairs",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_12",
-         "name": "Downstairs"
+         "name": "Downstairs",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_14",
-         "name": "Lights"
+         "name": "Lights",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_16",
-         "name": "Cooktop"
+         "name": "Cooktop",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         },
         {
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_energy_estimate_18",
-         "name": "Car charger"
+         "name": "Car charger",
+         "transform": "return x / 1000;",
+         "unit": "kWh"
         }
        ]
+      },
+      {
+       "type": "heading",
+       "heading": "More detail \u2014 hot water & shed split",
+       "heading_style": "subtitle",
+       "icon": "mdi:water-boiler",
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/power-circuits/hot-water-shed"
+       }
       }
      ]
     },
@@ -1084,11 +1151,11 @@
         {
          "type": "tile",
          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
-         "name": "Hot Water",
+         "name": "Hot Water circuit",
          "hide_state": false,
          "tap_action": {
           "action": "navigate",
-          "navigation_path": "/history?entity_id=sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9"
+          "navigation_path": "/power-circuits/hot-water-shed"
          },
          "icon_tap_action": {
           "action": "more-info"
@@ -1099,7 +1166,96 @@
          "graph_span": "48h",
          "header": {
           "show": true,
-          "title": "Hot Water",
+          "title": "Hot Water circuit = system + shed",
+          "show_states": true,
+          "colorize_states": true
+         },
+         "apex_config": {
+          "chart": {
+           "height": 200
+          },
+          "legend": {
+           "show": true,
+           "position": "top"
+          },
+          "xaxis": {
+           "type": "datetime",
+           "tickAmount": 8,
+           "labels": {
+            "format": "HH:mm",
+            "datetimeUTC": false,
+            "rotate": 0
+           }
+          },
+          "grid": {
+           "show": true,
+           "borderColor": "#8080803a",
+           "xaxis": {
+            "lines": {
+             "show": true
+            }
+           }
+          },
+          "tooltip": {
+           "x": {
+            "format": "ddd HH:mm"
+           }
+          }
+         },
+         "all_series_config": {
+          "type": "line",
+          "stroke_width": 2,
+          "group_by": {
+           "func": "avg",
+           "duration": "5min"
+          }
+         },
+         "series": [
+          {
+           "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
+           "name": "Circuit (clamp)"
+          },
+          {
+           "entity": "sensor.hot_water_system_power",
+           "name": "Hot water system"
+          },
+          {
+           "entity": "sensor.shed_total_power",
+           "name": "Shed"
+          }
+         ]
+        }
+       ],
+       "visibility": [
+        {
+         "condition": "numeric_state",
+         "entity": "sensor.house_meross_energy_monitor_18_circuit_9_max_7d",
+         "above": 20
+        }
+       ]
+      },
+      {
+       "type": "vertical-stack",
+       "cards": [
+        {
+         "type": "tile",
+         "entity": "sensor.den_shed_ac_power",
+         "name": "Shed AC",
+         "hide_state": false,
+         "tap_action": {
+          "action": "navigate",
+          "navigation_path": "/history?entity_id=sensor.den_shed_ac_power"
+         },
+         "icon_tap_action": {
+          "action": "more-info"
+         }
+        },
+        {
+         "type": "custom:apexcharts-card",
+         "graph_span": "48h",
+         "header": {
+          "show": true,
+          "title": "Shed AC",
           "show_states": true,
           "colorize_states": true
          },
@@ -1144,17 +1300,156 @@
          },
          "series": [
           {
-           "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
-           "name": "Hot Water"
+           "entity": "sensor.den_shed_ac_power",
+           "name": "Shed AC"
           }
          ]
         }
-       ],
-       "visibility": [
+       ]
+      },
+      {
+       "type": "vertical-stack",
+       "cards": [
         {
-         "condition": "numeric_state",
-         "entity": "sensor.house_meross_energy_monitor_18_circuit_9_max_7d",
-         "above": 20
+         "type": "tile",
+         "entity": "sensor.den_shed_lights_power",
+         "name": "Shed lights",
+         "hide_state": false,
+         "tap_action": {
+          "action": "navigate",
+          "navigation_path": "/history?entity_id=sensor.den_shed_lights_power"
+         },
+         "icon_tap_action": {
+          "action": "more-info"
+         }
+        },
+        {
+         "type": "custom:apexcharts-card",
+         "graph_span": "48h",
+         "header": {
+          "show": true,
+          "title": "Shed lights",
+          "show_states": true,
+          "colorize_states": true
+         },
+         "apex_config": {
+          "chart": {
+           "height": 200
+          },
+          "legend": {
+           "show": false
+          },
+          "xaxis": {
+           "type": "datetime",
+           "tickAmount": 8,
+           "labels": {
+            "format": "HH:mm",
+            "datetimeUTC": false,
+            "rotate": 0
+           }
+          },
+          "grid": {
+           "show": true,
+           "borderColor": "#8080803a",
+           "xaxis": {
+            "lines": {
+             "show": true
+            }
+           }
+          },
+          "tooltip": {
+           "x": {
+            "format": "ddd HH:mm"
+           }
+          }
+         },
+         "all_series_config": {
+          "type": "line",
+          "stroke_width": 2,
+          "group_by": {
+           "func": "avg",
+           "duration": "5min"
+          }
+         },
+         "series": [
+          {
+           "entity": "sensor.den_shed_lights_power",
+           "name": "Shed lights"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "vertical-stack",
+       "cards": [
+        {
+         "type": "tile",
+         "entity": "sensor.den_shed_power_power",
+         "name": "Shed power",
+         "hide_state": false,
+         "tap_action": {
+          "action": "navigate",
+          "navigation_path": "/history?entity_id=sensor.den_shed_power_power"
+         },
+         "icon_tap_action": {
+          "action": "more-info"
+         }
+        },
+        {
+         "type": "custom:apexcharts-card",
+         "graph_span": "48h",
+         "header": {
+          "show": true,
+          "title": "Shed power",
+          "show_states": true,
+          "colorize_states": true
+         },
+         "apex_config": {
+          "chart": {
+           "height": 200
+          },
+          "legend": {
+           "show": false
+          },
+          "xaxis": {
+           "type": "datetime",
+           "tickAmount": 8,
+           "labels": {
+            "format": "HH:mm",
+            "datetimeUTC": false,
+            "rotate": 0
+           }
+          },
+          "grid": {
+           "show": true,
+           "borderColor": "#8080803a",
+           "xaxis": {
+            "lines": {
+             "show": true
+            }
+           }
+          },
+          "tooltip": {
+           "x": {
+            "format": "ddd HH:mm"
+           }
+          }
+         },
+         "all_series_config": {
+          "type": "line",
+          "stroke_width": 2,
+          "group_by": {
+           "func": "avg",
+           "duration": "5min"
+          }
+         },
+         "series": [
+          {
+           "entity": "sensor.den_shed_power_power",
+           "name": "Shed power"
+          }
+         ]
         }
        ]
       },
@@ -2169,6 +2464,248 @@
          "above": 20
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hot water & Shed",
+   "path": "hot-water-shed",
+   "subview": true,
+   "type": "sections",
+   "max_columns": 2,
+   "sections": [
+    {
+     "type": "grid",
+     "column_span": 2,
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Hot Water circuit = Hot water system + Shed",
+       "icon": "mdi:water-boiler",
+       "badges": [
+        {
+         "type": "entity",
+         "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
+         "show_state": true,
+         "show_icon": true
+        },
+        {
+         "type": "entity",
+         "entity": "sensor.hot_water_system_power",
+         "show_state": true,
+         "show_icon": true
+        },
+        {
+         "type": "entity",
+         "entity": "sensor.shed_total_power",
+         "show_state": true,
+         "show_icon": true
+        },
+        {
+         "type": "entity",
+         "entity": "sensor.den_shed_ac_power",
+         "show_state": true,
+         "show_icon": true
+        },
+        {
+         "type": "entity",
+         "entity": "sensor.den_shed_lights_power",
+         "show_state": true,
+         "show_icon": true
+        },
+        {
+         "type": "entity",
+         "entity": "sensor.den_shed_power_power",
+         "show_state": true,
+         "show_icon": true
+        }
+       ]
+      },
+      {
+       "type": "custom:apexcharts-card",
+       "graph_span": "7d",
+       "header": {
+        "show": true,
+        "title": "Circuit vs its two loads \u2014 7 days (W)"
+       },
+       "apex_config": {
+        "chart": {
+         "height": 320
+        },
+        "legend": {
+         "show": true,
+         "position": "top"
+        },
+        "dataLabels": {
+         "enabled": false
+        },
+        "xaxis": {
+         "type": "datetime",
+         "labels": {
+          "datetimeUTC": false,
+          "format": "ddd HH:mm"
+         }
+        },
+        "yaxis": [
+         {
+          "decimalsInFloat": 0
+         }
+        ]
+       },
+       "all_series_config": {
+        "type": "line",
+        "stroke_width": 2,
+        "group_by": {
+         "func": "avg",
+         "duration": "15min"
+        }
+       },
+       "series": [
+        {
+         "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
+         "name": "Circuit (clamp)",
+         "color": "#94a3b8",
+         "stroke_width": 1,
+         "stroke_dash": 4
+        },
+        {
+         "entity": "sensor.hot_water_system_power",
+         "name": "Hot water system",
+         "color": "#ef4444"
+        },
+        {
+         "entity": "sensor.shed_total_power",
+         "name": "Shed",
+         "color": "#38bdf8"
+        }
+       ]
+      },
+      {
+       "type": "custom:apexcharts-card",
+       "graph_span": "7d",
+       "header": {
+        "show": true,
+        "title": "Shed circuits (Shelly Pro 4PM) \u2014 7 days (W)"
+       },
+       "apex_config": {
+        "chart": {
+         "stacked": true,
+         "height": 280
+        },
+        "legend": {
+         "show": true,
+         "position": "top"
+        },
+        "dataLabels": {
+         "enabled": false
+        },
+        "xaxis": {
+         "type": "datetime",
+         "labels": {
+          "datetimeUTC": false,
+          "format": "ddd HH:mm"
+         }
+        },
+        "yaxis": [
+         {
+          "decimalsInFloat": 0
+         }
+        ]
+       },
+       "all_series_config": {
+        "type": "area",
+        "stroke_width": 1,
+        "opacity": 0.7,
+        "fill_raw": "last",
+        "group_by": {
+         "func": "avg",
+         "duration": "15min"
+        }
+       },
+       "series": [
+        {
+         "entity": "sensor.den_shed_ac_power",
+         "name": "Shed AC"
+        },
+        {
+         "entity": "sensor.den_shed_lights_power",
+         "name": "Shed lights"
+        },
+        {
+         "entity": "sensor.den_shed_power_power",
+         "name": "Shed power"
+        }
+       ]
+      },
+      {
+       "type": "custom:apexcharts-card",
+       "graph_span": "30d",
+       "span": {
+        "end": "day"
+       },
+       "header": {
+        "show": true,
+        "title": "Daily energy \u2014 hot water system vs shed (kWh)"
+       },
+       "apex_config": {
+        "chart": {
+         "stacked": true,
+         "height": 300
+        },
+        "legend": {
+         "show": true,
+         "position": "top"
+        },
+        "dataLabels": {
+         "enabled": false
+        },
+        "yaxis": [
+         {
+          "decimalsInFloat": 1
+         }
+        ]
+       },
+       "all_series_config": {
+        "type": "column",
+        "statistics": {
+         "type": "change",
+         "period": "day"
+        }
+       },
+       "series": [
+        {
+         "entity": "sensor.hot_water_system_energy",
+         "name": "Hot water system"
+        },
+        {
+         "entity": "sensor.den_shed_ac_energy",
+         "name": "Shed AC"
+        },
+        {
+         "entity": "sensor.den_shed_lights_energy",
+         "name": "Shed lights"
+        },
+        {
+         "entity": "sensor.den_shed_power_energy",
+         "name": "Shed power"
+        }
+       ]
+      },
+      {
+       "type": "markdown",
+       "content": "The EM16P **Hot Water** clamp (ch9) feeds two loads: the hot water system and the shed sub-board. The shed's AC, lights and power circuits are metered by a Shelly Pro 4PM (192.168.1.155), so the hot water system is derived as **ch9 \u2212 shed** (`sensor.hot_water_system_power`, clamped at 0). Circuit totals still use ch9 whole \u2014 the shed is inside it. Daily hot-water energy integrates that derived power, so it starts 13 Dec 2026."
+      },
+      {
+       "type": "heading",
+       "heading": "More detail \u2014 any range in History",
+       "heading_style": "subtitle",
+       "icon": "mdi:chart-line",
+       "tap_action": {
+        "action": "navigate",
+        "navigation_path": "/history?entity_id=sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9,sensor.hot_water_system_power,sensor.shed_total_power,sensor.den_shed_ac_power,sensor.den_shed_lights_power,sensor.den_shed_power_power"
+       }
       }
      ]
     }

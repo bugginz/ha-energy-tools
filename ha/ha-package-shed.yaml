@@ -1,0 +1,62 @@
+# Shed sub-board + hot water split (Rob, 2026-12-13).
+# Deployed at /opt/stack/ha/config/packages/shed.yaml; this repo copy is the
+# source of truth. Templates only, so `template.reload` picks up edits — no
+# HA restart.
+#
+# The EM16P "Hot Water" clamp (ch9) measures a circuit that feeds TWO loads:
+# the hot water system and the shed sub-board. The shed's three live circuits
+# are metered by a Shelly Pro 4PM (192.168.1.155, shellypro4pm-1c8f57a98130;
+# HA entities sensor.den_shed_{ac,lights,power}_power, 4th channel unused):
+#
+#     Hot Water circuit (ch9) = Hot water system + Shed (AC + lights + power)
+#
+# Verified 2026-12-13 20:45: the shed AC started (0 -> ~400 W) and ch9 stepped
+# 1627 -> 2023 W on its next 30 s sample.
+#
+# So anything that itemises the shed must show ch9 MINUS the shed as the hot
+# water system — never ch9 itself — or the shed is counted twice (the same
+# trap as the GRILLPLATS plugs on ch12; see downstairs_other_power in
+# template.yaml). The circuits-total / residual sums keep using ch9 whole:
+# the shed is INSIDE it.
+#
+# sensor.hot_water_system_energy (kWh, for the daily-energy chart) is an
+# Integral UI helper on sensor.hot_water_system_power (left method, 1 min max
+# sub-interval) — a config-flow helper rather than YAML so it needed no
+# restart. Recreate it in Settings > Helpers if it is ever lost.
+template:
+  - sensor:
+      - name: "Shed total power"
+        unique_id: shed_total_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:warehouse
+        # Unavailable only if the whole Shelly is gone; one missing channel
+        # reads as 0 rather than blanking the total.
+        availability: >
+          {{ states('sensor.den_shed_ac_power') | is_number
+             or states('sensor.den_shed_lights_power') | is_number
+             or states('sensor.den_shed_power_power') | is_number }}
+        state: >
+          {{ (states('sensor.den_shed_ac_power') | float(0)
+              + states('sensor.den_shed_lights_power') | float(0)
+              + states('sensor.den_shed_power_power') | float(0)) | round(1) }}
+
+      - name: "Hot water system power"
+        unique_id: hot_water_system_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:water-boiler
+        # Needs the clamp; the shed side degrades to 0 (-> whole circuit) if
+        # the Shelly drops out, like downstairs_other_power does for plugs.
+        # Clamped at 0: the EM16P samples every ~30 s and the Shelly on
+        # change, so a shed step can briefly lead the clamp.
+        availability: >
+          {{ states('sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9') | is_number }}
+        state: >
+          {% set ch9 = states('sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9') | float(0) %}
+          {% set shed = states('sensor.den_shed_ac_power') | float(0)
+                      + states('sensor.den_shed_lights_power') | float(0)
+                      + states('sensor.den_shed_power_power') | float(0) %}
+          {{ [ch9 - shed, 0] | max | round(1) }}
