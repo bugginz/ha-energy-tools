@@ -878,13 +878,25 @@
           "display_zero_tolerance": 20
          },
          {
-          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
+          "entity": "sensor.hot_water_system_power",
           "name": "Hot Water",
           "icon": "mdi:water-boiler",
           "color": [
            245,
            158,
            11
+          ],
+          "display_zero": false,
+          "display_zero_tolerance": 20
+         },
+         {
+          "entity": "sensor.shed_total_power",
+          "name": "Shed",
+          "icon": "mdi:warehouse",
+          "color": [
+           74,
+           222,
+           128
           ],
           "display_zero": false,
           "display_zero_tolerance": 20
@@ -2052,13 +2064,25 @@
           "display_zero_tolerance": 20
          },
          {
-          "entity": "sensor.em16p_26041762237810740701c4e7ae2e4c89_power_9",
+          "entity": "sensor.hot_water_system_power",
           "name": "Hot Water",
           "icon": "mdi:water-boiler",
           "color": [
            245,
            158,
            11
+          ],
+          "display_zero": false,
+          "display_zero_tolerance": 20
+         },
+         {
+          "entity": "sensor.shed_total_power",
+          "name": "Shed",
+          "icon": "mdi:warehouse",
+          "color": [
+           74,
+           222,
+           128
           ],
           "display_zero": false,
           "display_zero_tolerance": 20

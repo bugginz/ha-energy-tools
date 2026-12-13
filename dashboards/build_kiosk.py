@@ -562,14 +562,20 @@ def power_flow_card(rows):
             # active ones are ranked by live wattage (Rob 2026-08-04: "the top 4 talkers
             # always showing"). Because the fridge, computer and washer plugs can now win
             # bubbles, Downstairs must be the minus-the-plugs remainder sensor — the raw
-            # ch12 would count them twice against the home figure.
+            # ch12 would count them twice against the home figure. The same goes for ch9
+            # (2026-12-13): it feeds the hot water system AND the shed sub-board, so Hot
+            # Water is the ch9-minus-shed sensor and the shed is one bubble of its own
+            # (its three Shelly Pro 4PM circuits summed — four slots are too few to split).
             "individual": [
                 {"entity": dev + "8", "name": "A/C", "icon": "mdi:air-conditioner",
                  "color": [167, 139, 250], "display_zero": False, "display_zero_tolerance": 20},
                 {"entity": dev + "18", "name": "Car", "icon": "mdi:car-electric",
                  "color": [34, 211, 238], "display_zero": False, "display_zero_tolerance": 20},
-                {"entity": dev + "9", "name": "Hot Water", "icon": "mdi:water-boiler",
-                 "color": [245, 158, 11], "display_zero": False, "display_zero_tolerance": 20},
+                {"entity": "sensor.hot_water_system_power", "name": "Hot Water",
+                 "icon": "mdi:water-boiler", "color": [245, 158, 11],
+                 "display_zero": False, "display_zero_tolerance": 20},
+                {"entity": "sensor.shed_total_power", "name": "Shed", "icon": "mdi:warehouse",
+                 "color": [74, 222, 128], "display_zero": False, "display_zero_tolerance": 20},
                 {"entity": dev + "10", "name": "Oven", "icon": "mdi:stove",
                  "color": [239, 68, 68], "display_zero": False, "display_zero_tolerance": 20},
                 {"entity": dev + "16", "name": "Cooktop", "icon": "mdi:pot-steam",
