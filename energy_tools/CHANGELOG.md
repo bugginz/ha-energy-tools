@@ -84,7 +84,9 @@ most recently a "2c-margin" mis-analysis of the four4free 8c sell. Rob:
 Rob's three backstop rules (2026-09-28), enforced in HA so they hold even
 when foxctl itself is the thing that's broken — new package
 `ha/ha-package-energy-watchdogs.yaml` (deploy to
-`/opt/stack/ha/config/packages/energy-watchdogs.yaml`), each following the
+`/opt/stack/ha/config/packages/energy_watchdogs.yaml` — underscore: a
+hyphenated package filename is an invalid slug and HA silently skips it; the
+package wasn't actually live until 2026-12-13), each following the
 grid_upload_coast_watchdog pattern: cancel politely via foxctl, escalate a
 minute later to Self Use directly over modbus, page loudly:
 

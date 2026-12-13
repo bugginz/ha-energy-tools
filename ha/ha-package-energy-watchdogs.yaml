@@ -1,7 +1,10 @@
 # Energy backup watchdogs (Rob, 2026-09-28) — HA-side backstops that hold even
 # when foxctl itself is the thing that's broken (the 2026-09-27 sell overrun).
-# Deployed at /opt/stack/ha/config/packages/energy-watchdogs.yaml; this repo
-# copy is the source of truth.
+# Deployed at /opt/stack/ha/config/packages/energy_watchdogs.yaml; this repo
+# copy is the source of truth. The filename is the package name and must be a
+# slug: with a hyphen (energy-watchdogs.yaml) HA skips the whole package with
+# only a check_config WARNING ("invalid slug"), so the watchdogs silently never
+# load. Live since 2026-12-13.
 #
 # Pattern per watchdog (matches grid_upload_coast_watchdog in
 # packages/foxess_upload.yaml): cancel politely through foxctl first, and if
@@ -121,7 +124,7 @@ automation:
           title: "🛑 Car watchdog"
           message: >-
             Car was charging with the coast margin at
-            {{ states('sensor.battery_coast_margin') }} kWh — charger switched
+            {{ states('sensor.battery_coast_margin') }}% — charger switched
             off (battery keeps its overnight buffer). Free window resumes it
             if foxctl still wants it.
     mode: single
